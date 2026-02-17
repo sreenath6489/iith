@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreaxo | Premium Brand & Creator Alignment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* LUXE THEME PALETTE */
+            --primary: #d4af37; /* Champagne Gold */
+            --secondary: #ffffff;
+            --accent: #e5e7eb;
+            --bg: #0a0a0b; /* Deep Graphite */
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            overflow: hidden;
+            margin: 0;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+
+        .mesh-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+                #0a0a0b;
+        }
+
+        /* Side Triggers - Minimalist Gold */
+        .side-trigger {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 200px;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .side-trigger:hover { 
+            width: 75px; 
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .brands-trigger {
+            left: 0;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .creators-trigger {
+            right: 0;
+            border-radius: 15px 0 0 15px;
+        }
+
+        .trigger-text {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            white-space: nowrap;
+            font-size: 0.65rem;
+        }
+
+        .brands-trigger .trigger-text { transform: rotate(-90deg); }
+        .creators-trigger .trigger-text { transform: rotate(90deg); }
+
+        /* Overlays - Dark Elegance */
+        .problem-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            width: 550px;
+            height: 550px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            color: white;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            backdrop-filter: blur(40px);
+            border-radius: 2px; /* Brutalist Sharp Corners */
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(10, 10, 11, 0.95);
+        }
+
+        .problem-overlay.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Pulse Button - Gold Ring */
+        .kreaxo-btn {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            background: transparent;
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 300;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 50;
+            transition: all 0.5s ease;
+        }
+
+        .kreaxo-btn:hover { 
+            background: var(--primary);
+            color: black;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            animation: pulse 3s infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* SOLUTION VIEW */
+        #solution-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #080808; 
+            z-index: 300;
+            transform: translateY(100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+            padding: 100px 20px;
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #solution-view.active {
+            transform: translateY(0);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #d4af37, #fdf5e6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .solution-card-vibrant {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s ease;
+        }
+
+        .solution-card-vibrant:hover {
+            border-color: var(--primary);
+            background: rgba(212, 175, 55, 0.02);
+        }
+
+        .main-redirect-btn {
+            background: var(--primary);
+            color: black;
+            padding: 1.2rem 4rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+        }
+
+        .main-redirect-btn:hover {
+            letter-spacing: 4px;
+            background: white;
+        }
+
+        .floating-blob {
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="mesh-gradient"></div>
+
+    <main id="landing-view" class="h-screen w-full flex flex-col items-center justify-center relative">
+        
+        <div class="side-trigger brands-trigger" onclick="toggleProblem('brands')">
+            <span class="trigger-text">Problems for Brands</span>
+        </div>
+
+        <div class="side-trigger creators-trigger" onclick="toggleProblem('creators')">
+            <span class="trigger-text">Problems for Creators</span>
+        </div>
+
+        <div class="text-center space-y-12 px-6 relative z-10">
+            <h1 class="text-[90px] md:text-[180px] font-extrabold tracking-tighter text-white leading-none">
+                krea<span class="text-gradient">X</span>o
+            </h1>
+            
+            <p class="text-sm md:text-base text-gray-400 font-light tracking-[0.5em] max-w-3xl mx-auto uppercase">
+                The New Standard for Creative Equity
+            </p>
+
+            <div class="flex flex-col items-center pt-8 space-y-8">
+                <div class="kreaxo-btn" onclick="openSolution()">
+                    <div class="pulse-ring"></div>
+                    <span class="text-sm uppercase font-bold tracking-widest">kreaXo</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="overlay-brands" class="problem-overlay" onclick="toggleProblem('brands')">
+            <h3 class="text-2xl font-bold mb-8 uppercase tracking-widest text-white">Systemic Friction</h3>
+            <ul class="text-left space-y-4 text-lg font-light text-gray-400">
+                <li class="flex items-center gap-4"><span class="text-[#d4af37]">/</span> Lack of ROI Transparency</li>
+                <li class="flex items-center gap-4"><span class="text-[#d4af37]">/</span> Fragmented Workflow</li>
+                <li class="flex items-center gap-4"><span class="text-[#d4af37]">/</span> Inconsistent Analytics</li>
+                <li class="flex items-center gap-4"><span class="text-[#d4af37]">/</span> Hidden Management Costs</li>
+            </ul>
+            <p class="mt-12 text-[10px] uppercase tracking-[0.4em] opacity-40">Click to dismiss</p>
+        </div>
+
+        <div id="overlay-creators" class="problem-overlay" onclick="toggleProblem('creators')">
+            <h3 class="text-2xl font-bold mb-8 uppercase tracking-widest text-white">The Creative Burden</h3>
+            <ul class="text-left space-y-4 text-lg font-light text-gray-400">
+                <li class="flex items-center gap-4"><span class="text-[#d4af37]">/</span> Undervalued Work</li>
+                <li class="flex items-center gap-4"><span class="text-[#d4af37]">/</span> Payment Insecurity</li>
+                <li class="flex items-center gap-4"><span class="text-[#d4af37]">/</span> Administrative Overload</li>
+                <li class="flex items-center gap-4"><span class="text-[#d4af37]">/</span> Scalability Barriers</li>
+            </ul>
+            <p class="mt-12 text-[10px] uppercase tracking-[0.4em] opacity-40">Click to dismiss</p>
+        </div>
+    </main>
+
+    <div id="solution-view">
+        <div class="floating-blob w-[600px] h-[600px] top-[-10%] left-[-10%]"></div>
+        <div class="floating-blob w-[600px] h-[600px] bottom-[-10%] right-[-10%]"></div>
+
+        <div class="close-solution" onclick="closeSolution()" 
+             style="position: fixed; top: 40px; right: 40px; cursor: pointer; font-size: 20px; border: 1px solid rgba(255,255,255,0.2); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+            ✕
+        </div>
+        
+        <div class="max-w-6xl w-full mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <p class="text-primary font-bold uppercase tracking-[0.6em] mb-4 text-xs">Architecting Symmetry</p>
+                <h2 class="text-6xl md:text-8xl font-bold text-white mb-6">What<br><span class="text-gradient">kreaXo does ?</span></h2>
+                <div class="h-[1px] w-24 bg-primary mx-auto"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6 mb-32">
+                <div class="solution-card-vibrant">
+                    <h3 class="text-xl font-bold mb-6 text-primary uppercase tracking-widest">Brands</h3>
+                    <div class="space-y-4 text-gray-400 text-sm">
+                        <p>• Verified Attribution</p>
+                        <p>• Verified Attribution</p>
+                        
+                        <p>• Smart Pricing Protocol</p>
+                        <p>• Direct Talent Pipeline</p>
+                         <p>• Verified Attribution</p>
+                        <p>• Verified Attribution</p>
+                        
+                        <p>• Smart Pricing Protocol</p>
+                        <p>• Direct Talent Pipeline</p>
+                    </div>
+                </div>
+
+                <div class="solution-card-vibrant">
+                    <h3 class="text-xl font-bold mb-6 text-white uppercase tracking-widest">Creators</h3>
+                    <div class="space-y-4 text-gray-400 text-sm">
+                        <p>• Secure Escrow Funding</p>
+                        <p>• Unified Contract Standards</p>
+                        <p>• Growth Analytics</p>
+                    </div>
+                </div>
+
+                <div class="solution-card-vibrant">
+                    <h3 class="text-xl font-bold mb-6 text-primary uppercase tracking-widest">Production</h3>
+                    <div class="space-y-4 text-gray-400 text-sm">
+                        <p>• Seamless Briefing</p>
+                        <p>• Automated Workflows</p>
+                        <p>• Scalable Infrastructure</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center pb-20">
+                <button onclick="goToKreaxo()" class="main-redirect-btn">Try kreaXo</button>
+                <p class="mt-8 text-white/30 text-[10px] uppercase tracking-[0.5em]">KREAXO.IN / MMXXVI</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Logic remains identical to original
+        function goToKreaxo() { window.location.href = "https://kreaxo.in"; }
+
+        function initBlobAnimations() {
+            gsap.to(".floating-blob", {
+                x: "random(-100, 100)",
+                y: "random(-100, 100)",
+                duration: 15,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+        }
+
+        function toggleProblem(type) {
+            const overlay = document.getElementById(`overlay-${type}`);
+            const isActive = overlay.classList.contains('active');
+            document.querySelectorAll('.problem-overlay').forEach(ov => ov.classList.remove('active'));
+            if (!isActive) overlay.classList.add('active');
+        }
+
+        function openSolution() {
+            const sol = document.getElementById('solution-view');
+            sol.style.display = 'flex';
+            setTimeout(() => {
+                sol.classList.add('active');
+                initBlobAnimations();
+                gsap.from(".solution-card-vibrant", { y: 30, opacity: 0, stagger: 0.1, duration: 1, ease: "power3.out" });
+            }, 10);
+        }
+
+        function closeSolution() {
+            const sol = document.getElementById('solution-view');
+            sol.classList.remove('active');
+            setTimeout(() => { sol.style.display = 'none'; }, 800);
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('problem-overlay')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
